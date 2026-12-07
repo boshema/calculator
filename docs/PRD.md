@@ -9,8 +9,11 @@
 
 ## Interaction rules
 - Decimal is limited to one per current entry.
-- Consecutive operators and negative values follow an explicitly documented rule.
-- Equals on incomplete input is safe.
+- Consecutive operators replace the previously pending operator.
+- Pressing `-` with no active calculation starts a negative value.
+- Chained operations evaluate left-to-right; `2 + 3 × 4 =` is `20`.
+- Equals on incomplete input is a no-op.
+- Repeated Equals repeats the last operation and operand.
 - Division by zero shows a controlled error and permits recovery.
 - After a result, digit starts a new calculation; operator continues from result.
 

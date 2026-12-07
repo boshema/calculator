@@ -8,7 +8,9 @@ No persistent database; state is in memory.
   previousValue: null,
   operator: null,
   waitingForOperand: false,
-  error: null
+  error: null,
+  repeatOperator: null,
+  repeatOperand: null
 }
 ```
 
@@ -16,6 +18,7 @@ No persistent database; state is in memory.
 - `previousValue` is finite number or null.
 - `operator` is `+`, `-`, `*`, `/`, or null.
 - Error state is explicit and recoverable.
+- `repeatOperator` and `repeatOperand` support repeated Equals behavior.
 - Do not use localStorage/sessionStorage unless scope changes.
 
 This is a proposal; document approved alternatives in DECISIONS.md.

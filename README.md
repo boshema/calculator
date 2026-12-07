@@ -25,3 +25,10 @@ No frameworks, libraries, backend, external API, `eval()`, or persistence unless
 
 ## Workflow
 Read docs → audit → approve plan → implement one stage → review → test → commit/push.
+
+## Behavior
+- Chained operations evaluate left-to-right.
+- The latest consecutive operator replaces the pending operator.
+- Repeated Equals repeats the previous operation.
+- Equals with incomplete input is a no-op.
+- Division by zero and overflow use recoverable error states.
